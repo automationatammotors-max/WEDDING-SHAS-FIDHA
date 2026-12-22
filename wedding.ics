@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shas Junaid and Fathima Fidha//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-shas-junaid-fathima-fidha-20261230
+DTSTAMP:20261222T000000Z
+DTSTART:20261230T060000Z
+DTEND:20261230T103000Z
+SUMMARY:Wedding of Shas Junaid & Fathima Fidha
+LOCATION:Koyas Auditorium\, Valiyaparamba\, Kooriyad\, Chappanangadi
+DESCRIPTION:Wedding\, 11:30 AM to 4:00 PM. Directions: https://maps.app.goo.gl/sLUCutt6n3Czi7RXA
+URL:https://maps.app.goo.gl/sLUCutt6n3Czi7RXA
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: wedding of Shas Junaid & Fathima Fidha
+END:VALARM
+END:VEVENT
+END:VCALENDAR

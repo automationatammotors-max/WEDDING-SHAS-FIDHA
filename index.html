@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3E3D31">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shas Junaid & Fathima Fidha — Wedding Invitation">
+<meta property="og:description" content="Wednesday, 30 December 2026, 11:30 AM to 4:00 PM at Koyas Auditorium, Valiyaparamba, Kooriyad, Chappanangadi">
+<meta property="og:image" content="https://automationatammotors-max.github.io/WEDDING-SHAS-FIDHA/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://automationatammotors-max.github.io/WEDDING-SHAS-FIDHA/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Shas Junaid &amp; Fathima Fidha — Wedding</title>
+<meta name="description" content="Shas Junaid & Fathima Fidha. Wednesday, 30 December 2026, 11:30 AM to 4:00 PM, Koyas Auditorium, Valiyaparamba, Kooriyad, Chappanangadi.">
+<link rel="preload" as="image" href="film/frame-001.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Amiri:wght@400;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   PALETTE — Dusty Blue · Sage Whisper · Rosewood
+   ================================================================== */
+:root{
+  --blue:#6E8BA7; --blue-d:#4E6880; --blue-l:#A8BDCF;
+  --sage:#706F5B; --sage-d:#3E3D31;
+  --rose:#BB8B7B; --rose-l:#E6C6B8; --rose-d:#9C6A59; --rose-g:#D8AE9B;
+  --gold-l:#FFF3C4; --gold-m:#D4AF37; --gold-d:#997A15; --gold-shimmer:#F5D77F;
+  --cream:#FBF8F2;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --arab:'Amiri','Cormorant Garamond',serif;
+  --sans:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(20px,5.5vw,60px);
+  --sh:0 1px 3px rgba(10,10,9,.6), 0 6px 30px rgba(10,10,9,.5);
+  --gap:clamp(14px,3.4vw,26px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:#0c0c0b;color:var(--cream);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;touch-action:manipulation}
+
+/* ==================================================================
+   BACKGROUND STACK  — canvas is blurred + dimmed live from JS
+   ================================================================== */
+#bg{position:fixed;inset:0;z-index:0;background:#0c0c0b;overflow:hidden}
+/* The filter lives on the canvas, NOT on the fixed wrapper: filter + transform on a
+   position:fixed element causes repaint flicker in WebKit. And no CSS transition here —
+   the value is rewritten every frame from rAF, so a transition just fights it and the
+   blur trails the scroll instead of tracking it. */
+#bg canvas{display:block;width:100%;height:100%;transform:scale(1.09);will-change:filter}
+#veil{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.4;
+  background:radial-gradient(88% 70% at 50% 50%, rgba(11,11,10,.92) 0%, rgba(11,11,10,.66) 52%, rgba(11,11,10,.44) 100%);
+}
+#scrim{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(11,11,10,.60) 0%, rgba(11,11,10,.05) 24%, rgba(11,11,10,.10) 62%, rgba(11,11,10,.76) 100%),
+    radial-gradient(132% 88% at 50% 114%, rgba(62,61,49,.74), transparent 62%);
+}
+/* no mix-blend-mode: blending over a filtered layer forces a full-screen
+   re-composite on every frame the blur value changes */
+#grain{
+  position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>");
+}
+
+/* drifting light motes */
+#motes{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#motes b{
+  position:absolute;bottom:-8vh;border-radius:50%;opacity:0;
+  background:radial-gradient(closest-side, rgba(255,243,196,.85), rgba(216,174,155,.28) 55%, transparent 72%);
+  animation-name:mote;animation-timing-function:linear;animation-iteration-count:infinite;
+}
+@keyframes mote{
+  0%{transform:translate3d(0,0,0) scale(.6);opacity:0}
+  10%{opacity:.85}
+  50%{transform:translate3d(14px,-52vh,0) scale(1.05)}
+  90%{opacity:.7}
+  100%{transform:translate3d(-10px,-116vh,0) scale(1.2);opacity:0}
+}
+
+/* hairline invitation frame + corner flourishes */
+#frame{position:fixed;inset:clamp(9px,2.2vw,22px);z-index:6;pointer-events:none;border:1px solid rgba(230,198,184,.25);box-shadow:inset 0 0 20px rgba(212,175,55,.05)}
+#frame i{position:absolute;width:clamp(24px,4.8vw,38px);height:clamp(24px,4.8vw,38px);color:rgba(245,215,127,.65);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+#frame i svg{width:100%;height:100%}
+#frame i:nth-child(1){top:-1px;left:-1px}
+#frame i:nth-child(2){top:-1px;right:-1px;transform:scaleX(-1)}
+#frame i:nth-child(3){bottom:-1px;left:-1px;transform:scaleY(-1)}
+#frame i:nth-child(4){bottom:-1px;right:-1px;transform:scale(-1)}
+
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:70;background:linear-gradient(90deg,var(--gold-m),var(--rose-g),var(--gold-l));box-shadow:0 0 16px rgba(245,215,127,.65)}
+
+main{position:relative;z-index:5}
+
+/* ==================================================================
+   LOADER & WELCOMING ENTRANCE
+   ================================================================== */
+#burstCanvas{position:fixed;inset:0;z-index:250;pointer-events:none}
+#loader{
+  position:fixed;inset:0;z-index:200;background:#0c0c0b;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;padding:var(--pad);text-align:center;
+  transition:opacity 1.3s cubic-bezier(.22,.61,.36,1), transform 1.3s cubic-bezier(.22,.61,.36,1), filter 1.3s ease;
+  overflow:hidden;
+}
+#loader::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 45%, rgba(212,175,55,0.14) 0%, rgba(187,139,123,0.06) 45%, rgba(12,12,11,0.96) 80%);
+  pointer-events:none;transition:opacity 1.2s ease;
+}
+#loader.done{opacity:0;transform:scale(1.06);filter:blur(8px);pointer-events:none}
+
+.modern-crest-wrap{
+  position:relative;width:clamp(115px,23vw,155px);height:clamp(115px,23vw,155px);
+  margin-bottom:6px;display:flex;align-items:center;justify-content:center;
+}
+.crest-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--serif);font-weight:500;font-size:clamp(34px,7.6vw,44px);color:var(--gold-l);letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.7);pointer-events:none}
+.crest-mono span{font-style:italic;font-weight:400;font-size:.7em;color:var(--gold-m);transform:translateY(.08em)}
+.modern-crest-img{
+  width:100%;height:100%;object-fit:cover;border-radius:50%;
+  border:1.5px solid rgba(245,215,127,0.45);
+  box-shadow:0 0 28px rgba(245,215,127,0.35), inset 0 0 15px rgba(0,0,0,0.6);
+  animation:crestSpin 45s linear infinite;
+}
+@keyframes crestSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+#loader .lm{font-family:var(--arab);font-size:clamp(22px,5.8vw,30px);color:var(--gold-l);opacity:.9;direction:rtl;text-shadow:0 2px 10px rgba(212,175,55,.3);animation:pulse 2.6s ease-in-out infinite}
+#loader .ahlan{
+  font-family:var(--arab);font-size:clamp(16px,4.5vw,22px);
+  background:linear-gradient(135deg,#FFF3C4 0%,#D4AF37 50%,#F5D77F 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:.05em;margin-top:-6px;opacity:0;transform:translateY(8px);
+  transition:opacity .9s .2s cubic-bezier(.22,.61,.36,1),transform .9s .2s cubic-bezier(.22,.61,.36,1);
+}
+#loader.ready .ahlan{opacity:1;transform:none}
+
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+#loader.ready .lm{animation:none;opacity:.9}
+#bar{width:min(170px,48vw);height:1px;background:rgba(251,248,242,.14);overflow:hidden;transition:opacity .5s}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose-d),var(--gold-m),var(--rose-g));transition:width .3s linear}
+#loader.ready #bar{opacity:0}
+
+/* tap-to-open — browsers block audio until a real tap, so the reveal is the gesture */
+#lnames{font-family:var(--serif);font-style:italic;font-size:clamp(20px,5.6vw,32px);color:rgba(251,248,242,.95);line-height:1.35;opacity:0;transform:translateY(10px);transition:opacity .9s .1s cubic-bezier(.22,.61,.36,1),transform .9s .1s cubic-bezier(.22,.61,.36,1)}
+.l-sub{font-size:clamp(9px,2.2vw,11px);letter-spacing:.28em;text-transform:uppercase;color:var(--rose-l);margin-top:-4px;opacity:0;transform:translateY(10px);transition:opacity .9s .25s cubic-bezier(.22,.61,.36,1),transform .9s .25s cubic-bezier(.22,.61,.36,1)}
+#loader.ready .l-sub{opacity:.85;transform:none}
+#loader.ready #lguest{opacity:1}
+#burstCanvas{width:100%;height:100%}
+[hidden]{display:none!important}
+.verse{font-family:var(--arab);font-size:clamp(17px,4.6vw,25px);line-height:2;color:var(--gold-l);direction:rtl;text-shadow:var(--sh);max-width:32ch;margin:clamp(18px,4vw,26px) auto 0}
+.verse-tr{font-family:var(--serif);font-style:italic;font-size:clamp(12.5px,3.2vw,15px);line-height:1.7;color:rgba(251,248,242,.8);max-width:36ch;margin:8px auto 0;text-shadow:var(--sh)}
+.verse-ref{font-size:8.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--rose-l);margin-top:8px;padding-left:.36em}
+/* the verse on screen glows while that verse is being recited */
+.verse-block .verse,.verse-block .verse-tr{transition:color 1.2s ease,text-shadow 1.2s ease}
+.verse-block.reciting .verse{color:#FFF8DC;text-shadow:0 0 18px rgba(245,215,127,.55),0 0 42px rgba(212,175,55,.3),var(--sh)}
+.verse-block.reciting .verse-tr{color:rgba(251,248,242,.96)}
+
+#openBtn{
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:12px;
+  padding:16px 36px;min-height:54px;border-radius:999px;
+  border:1px solid rgba(245,215,127,.55);
+  background:linear-gradient(135deg, rgba(28,26,22,0.85) 0%, rgba(16,16,14,0.7) 100%);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  color:var(--gold-l);
+  font-family:var(--sans);font-size:10.5px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;padding-left:calc(36px + .3em);
+  box-shadow:0 10px 32px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,243,196,.3);
+  opacity:0;pointer-events:none;transform:translateY(14px);
+  transition:opacity .9s .35s cubic-bezier(.22,.61,.36,1),transform .9s .35s cubic-bezier(.22,.61,.36,1),background .4s,border-color .4s,box-shadow .4s;
+  -webkit-tap-highlight-color:transparent;position:relative;overflow:hidden;
+}
+#openBtn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,243,196,0.25),transparent);
+  transform:translateX(-100%);transition:transform 0.8s ease;
+}
+#openBtn:hover::before{transform:translateX(100%)}
+#openBtn svg{width:16px;height:16px;flex:none;color:var(--gold-m);transition:transform .4s ease}
+#openBtn:hover{
+  background:linear-gradient(135deg, rgba(187,139,123,0.9) 0%, rgba(156,106,89,0.9) 100%);
+  border-color:var(--gold-l);color:#fff;box-shadow:0 14px 40px rgba(212,175,55,.45);
+}
+#openBtn:hover svg{transform:translateY(-2px)}
+#openBtn:active{transform:scale(.97)}
+#loader.ready #lnames,#loader.ready #openBtn{opacity:1;transform:none}
+#loader.ready #openBtn{pointer-events:auto}
+#lhint{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(251,248,242,.4);padding-left:.3em;opacity:0;transition:opacity .9s .7s}
+#loader.ready #lhint{opacity:1}
+
+/* recitation play / pause */
+#snd{
+  position:fixed;z-index:66;left:calc(clamp(14px,2.6vw,26px) + env(safe-area-inset-left));
+  bottom:calc(clamp(14px,2.4vh,22px) + env(safe-area-inset-bottom));
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(251,248,242,.2);background:rgba(16,16,14,.62);
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  color:rgba(251,248,242,.9);box-shadow:0 14px 36px -16px rgba(10,10,9,.9);
+  opacity:0;transform:translateY(140%);pointer-events:none;
+  transition:transform .7s cubic-bezier(.22,.61,.36,1),opacity .5s,color .35s,background .35s;
+  -webkit-tap-highlight-color:transparent;
+}
+#snd.show{opacity:1;transform:none;pointer-events:auto}
+#snd:hover{background:rgba(187,139,123,.85);color:#fff}
+#snd svg{width:15px;height:15px;margin-left:2px}
+.eq-wrap{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:3px;pointer-events:none}
+.eq-b{width:2px;height:10px;background:var(--gold-l);border-radius:1px;animation:eqAnim 1.2s ease-in-out infinite alternate}
+.eq-b:nth-child(1){animation-delay:.1s}
+.eq-b:nth-child(2){animation-delay:.4s}
+.eq-b:nth-child(3){animation-delay:.7s}
+@keyframes eqAnim{0%{height:3px}100%{height:14px}}
+#snd.playing svg{display:none}
+#snd.playing .eq-wrap{display:flex}
+/* faint breathing ring while the recitation plays */
+#snd.playing::after{content:'';position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(230,198,184,.5);animation:ring 3.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.34);opacity:0}100%{opacity:0}}
+
+/* names the verse being recited, sits just above the play button */
+#reciteCap{
+  position:fixed;z-index:66;left:calc(clamp(14px,2.6vw,26px) + env(safe-area-inset-left));
+  bottom:calc(clamp(14px,2.4vh,22px) + 58px + env(safe-area-inset-bottom));
+  padding:8px 14px 9px;border-radius:12px;max-width:calc(100vw - 40px);
+  background:rgba(16,16,14,.62);border:1px solid rgba(245,215,127,.22);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1);
+}
+#reciteCap.show{opacity:1;transform:none}
+#reciteCap .s{display:block;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold-l);line-height:1.25;white-space:nowrap}
+#reciteCap .r{display:block;font-size:9px;letter-spacing:.14em;color:rgba(251,248,242,.6);margin-top:2px;white-space:nowrap}
+
+/* ==================================================================
+   TYPE + COMPONENTS
+   ================================================================== */
+.wrap{width:100%;max-width:820px;margin-inline:auto;padding-inline:var(--pad);text-align:center}
+.eyebrow{font-size:clamp(9px,2.2vw,11px);letter-spacing:.5em;text-transform:uppercase;color:var(--rose-l);padding-left:.5em;text-shadow:var(--sh)}
+
+.orn{display:flex;align-items:center;justify-content:center;gap:clamp(9px,2.4vw,14px);margin:clamp(16px,3.6vw,24px) auto}
+.orn .ln{height:1px;width:clamp(30px,10vw,78px);background:linear-gradient(90deg,transparent,rgba(230,198,184,.7))}
+.orn .ln:last-child{background:linear-gradient(90deg,rgba(230,198,184,.7),transparent)}
+.orn svg{width:clamp(16px,3.6vw,21px);height:clamp(16px,3.6vw,21px);color:var(--rose-l);flex:none;filter:drop-shadow(0 2px 8px rgba(10,10,9,.7))}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 24px;border-radius:999px;min-height:50px;
+  border:1px solid rgba(251,248,242,.34);
+  background:rgba(18,18,16,.44);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:var(--cream);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;
+  text-decoration:none;white-space:nowrap;box-shadow:0 8px 26px rgba(10,10,9,.4);
+  transition:background .4s,border-color .4s,transform .4s;-webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.btn.solid{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 10px 30px -8px rgba(187,139,123,.6)}
+.btn.solid:hover{background:var(--rose-d);border-color:var(--rose-d)}
+.btn svg{width:15px;height:15px;flex:none}
+button{font:inherit}
+:is(.btn,#openBtn,#snd,#dock a,#dots button):focus-visible{outline:2px solid var(--gold-shimmer);outline-offset:3px}
+
+/* ==================================================================
+   COUNTDOWN
+   ================================================================== */
+.cd{
+  display:inline-flex;align-items:stretch;justify-content:center;
+  margin-top:clamp(20px,4.6vw,32px);
+  border:1px solid rgba(251,248,242,.22);border-radius:4px;
+  background:rgba(16,16,14,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 16px 44px -24px rgba(10,10,9,.9), inset 0 1px 0 rgba(251,248,242,.06);
+  overflow:hidden;max-width:100%;
+}
+.cd .u{
+  padding:clamp(11px,2.8vw,16px) clamp(11px,3.6vw,26px);
+  display:flex;flex-direction:column;align-items:center;gap:4px;min-width:clamp(58px,17vw,86px);
+}
+.cd .u + .u{border-left:1px solid rgba(251,248,242,.16)}
+.cd .n{
+  font-family:var(--serif);font-weight:500;line-height:1;
+  font-size:clamp(24px,6.6vw,40px);color:var(--rose-l);
+  font-variant-numeric:tabular-nums;text-shadow:var(--sh);
+}
+.cd .l{font-size:clamp(7.5px,2vw,9px);letter-spacing:.3em;text-transform:uppercase;color:rgba(251,248,242,.66);padding-left:.3em}
+.cd.done{padding:clamp(14px,3.6vw,20px) clamp(20px,5vw,34px)}
+.cd .msg{font-family:var(--serif);font-style:italic;font-size:clamp(17px,4.4vw,26px);color:var(--rose-l);text-shadow:var(--sh)}
+
+/* ==================================================================
+   HERO
+   ================================================================== */
+#hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(72px,14vh,110px) 0 clamp(96px,16vh,124px);position:relative}
+.h-bism{font-family:var(--arab);font-size:clamp(18px,5vw,27px);color:var(--rose-l);direction:rtl;line-height:2;text-shadow:var(--sh);opacity:0;animation:up 0.8s 0.05s cubic-bezier(0.23, 1, 0.32, 1) forwards}
+.h-tr{font-family:var(--serif);font-style:italic;font-size:clamp(11.5px,2.9vw,14.5px);color:rgba(251,248,242,.8);margin-top:4px;line-height:1.6;text-shadow:var(--sh);opacity:0;animation:up 0.8s 0.12s cubic-bezier(0.23, 1, 0.32, 1) forwards}
+.h-pre{margin-top:clamp(22px,5.6vw,42px);opacity:0;animation:up 0.8s 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards}
+
+h1.namewrap{font-size:inherit;font-weight:inherit}
+.namewrap{position:relative;margin-top:clamp(8px,2.4vw,16px);opacity:0;animation:up 0.9s 0.28s cubic-bezier(0.23, 1, 0.32, 1) forwards}
+.namewrap::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(120%,760px);aspect-ratio:2.4/1;pointer-events:none;background:radial-gradient(closest-side, rgba(216,174,155,.22), transparent 72%)}
+.nm{
+  display:block;font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(38px,11.2vw,84px);line-height:1.12;letter-spacing:.005em;position:relative;
+  background:linear-gradient(178deg,#ffffff 6%,#FBF8F2 42%,var(--rose-g) 128%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 5px rgba(10,10,9,.62)) drop-shadow(0 12px 44px rgba(10,10,9,.5));
+}
+.amp{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(20px,5.2vw,36px);color:var(--rose-l);margin-block:clamp(0px,.8vw,6px);text-shadow:var(--sh);position:relative}
+
+.h-meta{margin-top:clamp(18px,4.6vw,32px);opacity:0;animation:up 0.8s 0.38s cubic-bezier(0.23, 1, 0.32, 1) forwards}
+.h-meta .l1{font-family:var(--serif);font-weight:500;font-size:clamp(18px,4.7vw,27px);color:#fff;letter-spacing:.02em;text-shadow:var(--sh)}
+.h-meta .l-time{font-size:clamp(10.5px,2.7vw,13px);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-l);margin-top:6px;padding-left:.26em;text-shadow:var(--sh);font-weight:400}
+.h-meta .l2{font-size:clamp(9.5px,2.6vw,11.5px);letter-spacing:.28em;text-transform:uppercase;color:rgba(251,248,242,.82);margin-top:8px;padding-left:.28em;line-height:2;text-shadow:var(--sh)}
+.h-cd{opacity:0;animation:up 0.8s 0.48s cubic-bezier(0.23, 1, 0.32, 1) forwards}
+.h-cta{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:clamp(20px,4.6vw,32px);opacity:0;animation:up 0.8s 0.58s cubic-bezier(0.23, 1, 0.32, 1) forwards}
+@keyframes up{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+/* CSS animations start at element creation, not when the element becomes visible.
+   The loader now waits for a tap, so without this the whole hero entrance would play
+   out behind the loader and be over before anyone sees it. Hold it, release on reveal. */
+body.gate .h-bism,body.gate .h-tr,body.gate .h-pre,body.gate #hero .namewrap,
+body.gate .h-meta,body.gate .h-cd,body.gate .h-cta{animation-play-state:paused}
+
+.cue{position:absolute;left:50%;bottom:clamp(26px,5vh,44px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;color:rgba(251,248,242,.72);pointer-events:none;transition:opacity .6s;z-index:6}
+.cue.hide{opacity:0}
+.cue span{font-size:8.5px;letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;text-shadow:var(--sh);white-space:nowrap}
+.cue i{display:block;width:1px;height:clamp(24px,4.2vh,34px);background:linear-gradient(rgba(251,248,242,.85),transparent);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ==================================================================
+   CHAPTERS
+   ================================================================== */
+.ch{position:relative;width:100%}
+.ch .pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding:clamp(64px,11vh,96px) 0 clamp(96px,15vh,110px)}
+.ch .fade{will-change:opacity,transform}
+
+.invite-line{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(16px,4.1vw,24px);line-height:1.78;color:#fff;max-width:26ch;margin-inline:auto;text-shadow:var(--sh)}
+
+/* the couple, each with their parent beneath — the card's "Two Souls" page */
+.couple .nm{font-size:clamp(34px,9.6vw,62px)}
+.couple .of{font-family:var(--serif);font-style:italic;font-size:clamp(15px,3.9vw,20px);color:rgba(251,248,242,.8);margin-top:clamp(2px,.8vw,6px);text-shadow:var(--sh)}
+.couple .of b{font-style:normal;font-weight:600;color:var(--rose-l)}
+.couple .amp{margin-block:clamp(10px,2.8vw,18px)}
+
+.namewrap-card{
+  position:relative;margin-top:clamp(12px,2.8vw,20px);
+  padding:clamp(16px,4vw,28px) clamp(16px,4vw,28px);
+  border-radius:8px;
+  border:1px solid rgba(245,215,127,0.3);
+  background:rgba(18,18,16,0.52);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 22px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,243,196,0.22);
+}
+
+.pn{font-family:var(--serif);font-weight:600;font-size:clamp(20px,5.3vw,31px);color:#fff;line-height:1.35;text-shadow:var(--sh)}
+.pa{font-size:clamp(11.5px,3vw,13.5px);color:rgba(251,248,242,.78);margin-top:7px;line-height:1.7;letter-spacing:.04em;text-shadow:var(--sh);max-width:34ch;margin-inline:auto}
+
+.glass-card{
+  border:1px solid rgba(251,248,242,.22);border-radius:6px;
+  background:rgba(16,16,14,.54);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:clamp(22px,5vw,36px) clamp(18px,4vw,28px);
+  margin-inline:auto;max-width:540px;position:relative;
+  box-shadow:0 22px 60px -28px rgba(10,10,9,.95), inset 0 1px 0 rgba(255,243,196,.15);
+  transition:transform 0.4s ease, border-color 0.4s ease;
+}
+.glass-card:hover{border-color:rgba(245,215,127,0.45);transform:translateY(-2px);}
+.k-tag{font-size:8.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--rose-l);margin-bottom:6px;}
+
+.glass{
+  border:1px solid rgba(245,215,127,.32);border-radius:6px;
+  background:rgba(16,16,14,.62);backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%);
+  padding:clamp(24px,5.4vw,40px) clamp(20px,4.8vw,36px);
+  max-width:530px;margin-inline:auto;position:relative;overflow:hidden;
+  box-shadow:0 26px 74px -30px rgba(10,10,9,.95), inset 0 1px 0 rgba(255,243,196,.2);
+}
+.glass::before{content:'';position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold-m),transparent);opacity:.85}
+
+
+.glass .rings{width:clamp(40px,9.4vw,54px);height:auto;margin:0 auto clamp(13px,3vw,20px);color:var(--rose-l)}
+.glass .h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,6vw,35px);color:#fff;line-height:1.2}
+.glass .day{margin-top:clamp(15px,3.6vw,24px);font-size:clamp(9.5px,2.6vw,11.5px);letter-spacing:.34em;text-transform:uppercase;color:var(--blue-l);padding-left:.34em}
+.glass .dt{font-family:var(--serif);font-size:clamp(29px,8vw,47px);color:var(--rose-l);line-height:1.15;margin-top:6px}
+.glass .tm{font-size:clamp(11.5px,3vw,14.5px);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-l);margin-top:7px;padding-left:.26em;text-shadow:var(--sh);font-weight:400}
+.glass .sep{height:1px;background:linear-gradient(90deg,transparent,rgba(251,248,242,.28),transparent);margin-block:clamp(18px,4.4vw,28px)}
+.glass .vname{font-family:var(--serif);font-weight:600;font-size:clamp(17px,4.5vw,24px);color:#fff;line-height:1.35}
+.glass .vaddr{font-size:clamp(11.5px,3vw,13.5px);color:rgba(251,248,242,.76);margin-top:6px;line-height:1.75}
+.glass .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(18px,4.4vw,28px)}
+
+.fam2{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,228px),1fr));margin-top:clamp(24px,5.4vw,38px)}
+.fam2 > div{border:1px solid rgba(245,215,127,.24);border-radius:6px;padding:clamp(22px,5vw,32px) clamp(18px,4vw,26px);background:rgba(16,16,14,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 54px -32px rgba(10,10,9,.95), inset 0 1px 0 rgba(255,243,196,.12);transition:transform 0.4s ease, border-color 0.4s ease;position:relative}
+.fam2 > div:hover{border-color:rgba(245,215,127,0.45);transform:translateY(-2px)}
+.fam2 .k{font-size:8.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--rose-l);padding-left:.36em}
+.fam2 .v{font-family:var(--serif);font-weight:600;font-size:clamp(17px,4.4vw,23px);color:#fff;margin-top:7px;line-height:1.35}
+.fam2 .a{font-size:clamp(11px,2.9vw,13px);color:rgba(251,248,242,.72);margin-top:6px;line-height:1.7}
+.home{font-size:clamp(11px,2.9vw,13px);color:rgba(251,248,242,.74);line-height:1.75;margin-top:clamp(14px,3.4vw,22px);letter-spacing:.04em;text-shadow:var(--sh)}
+.home .k{display:block;font-size:8.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--rose-l);padding-left:.36em;margin-bottom:2px}
+
+.keep{font-family:var(--serif);font-style:italic;font-size:clamp(16px,4.1vw,23px);color:rgba(251,248,242,.88);text-shadow:var(--sh)}
+
+footer{position:relative;z-index:5;background:rgba(62,61,49,.95);backdrop-filter:blur(10px);color:rgba(251,248,242,.55);text-align:center;padding:32px var(--pad) calc(32px + env(safe-area-inset-bottom));font-size:9px;letter-spacing:.26em;text-transform:uppercase;line-height:2.4}
+
+/* ==================================================================
+   CHAPTER DOTS + DOCK
+   ================================================================== */
+#dots{position:fixed;right:clamp(12px,2.2vw,26px);top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:15px;opacity:0;transition:opacity .6s;pointer-events:none}
+#dots.show{opacity:1;pointer-events:auto}
+#dots button{-webkit-appearance:none;appearance:none;border:0;background:transparent;cursor:pointer;padding:7px 4px;display:flex;align-items:center;gap:9px;flex-direction:row-reverse;-webkit-tap-highlight-color:transparent}
+#dots .d{width:6px;height:6px;border-radius:50%;background:rgba(251,248,242,.34);transition:background .4s,transform .4s,box-shadow .4s;flex:none}
+#dots button[aria-current="true"] .d{background:var(--rose-g);transform:scale(1.7);box-shadow:0 0 12px rgba(216,174,155,.8)}
+#dots .t{font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(251,248,242,.8);opacity:0;transform:translateX(6px);transition:opacity .4s,transform .4s;white-space:nowrap;text-shadow:var(--sh)}
+#dots button:hover .t,#dots button[aria-current="true"] .t{opacity:1;transform:none}
+
+#dock{
+  position:fixed;z-index:65;left:50%;bottom:calc(clamp(14px,2.4vh,22px) + env(safe-area-inset-bottom));
+  transform:translate(-50%,150%);display:flex;gap:6px;padding:6px;border-radius:999px;
+  background:rgba(16,16,14,.66);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid rgba(251,248,242,.2);box-shadow:0 18px 46px -18px rgba(10,10,9,.9);
+  transition:transform .7s cubic-bezier(.22,.61,.36,1);max-width:calc(100vw - 20px);
+}
+#dock.show{transform:translate(-50%,0)}
+#dock a{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border-radius:999px;min-height:46px;color:rgba(251,248,242,.94);text-decoration:none;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;transition:background .35s;-webkit-tap-highlight-color:transparent}
+#dock a:active{transform:scale(.96)}
+#dock a:hover{background:rgba(251,248,242,.14)}
+#dock a.key{background:var(--rose);color:#fff}
+#dock a.key:hover{background:var(--rose-d)}
+#dock svg{width:14px;height:14px;flex:none}
+
+/* ==================================================================
+   RESPONSIVE
+   ================================================================== */
+@media (max-width:900px){ #dots .t{display:none} }
+@media (max-width:640px){
+  #dots{right:9px;gap:13px}
+  #dock a{padding:11px 14px;letter-spacing:.12em}
+  #dock a span.lbl{display:none}
+  #dock a.key span.lbl{display:inline}
+  .fam2{gap:10px;grid-template-columns:1fr 1fr}
+  .fam2 > div{padding:16px 10px}
+}
+/* phones: the recitation caption moves to the top so it never covers buttons */
+@media (max-width:640px){
+  #reciteCap{left:50%;bottom:auto;top:calc(16px + env(safe-area-inset-top));text-align:center;transform:translate(-50%,-8px)}
+  #reciteCap.show{transform:translate(-50%,0)}
+}
+/* short phone screens: drop the decorative extras so each pinned page fits in one view */
+@media (max-height:700px){
+  .ch .pin{padding-block:56px 84px}
+  .verse{line-height:1.85}
+  .glass .rings,.cue{display:none}
+}
+@media (max-width:380px){
+  #frame{inset:7px}
+  .h-cta{gap:9px}
+  .btn{padding:13px 18px;font-size:9.5px;letter-spacing:.16em}
+  .cd .u{padding-inline:9px;min-width:54px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  #hero{padding-block:66px 80px}
+  .nm{font-size:clamp(28px,6.6vh,50px)}
+  .h-bism{font-size:clamp(15px,3.4vh,20px);line-height:1.7}
+  .ch .pin{padding-block:54px 76px}
+  .cue{display:none}
+  .cd .n{font-size:clamp(20px,4.6vh,30px)}
+  .fam2{grid-template-columns:1fr 1fr}
+  #loader{justify-content:flex-start;overflow-y:auto;gap:10px;padding:18px var(--pad) 24px}
+  .modern-crest-wrap{width:78px;height:78px;margin-bottom:0}
+  .crest-mono{font-size:22px}
+  #loader .lm{font-size:18px} #loader .ahlan{font-size:14px;margin-top:-4px}
+  #lnames{font-size:18px} #openBtn{margin-top:2px;min-height:46px;padding-block:12px} #lhint{display:none}
+}
+@media (hover:none){ .btn:hover{background:rgba(18,18,16,.44);border-color:rgba(251,248,242,.34);transform:none} .btn.solid:hover{background:var(--rose);border-color:var(--rose)} }
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  .ch .fade{opacity:1 !important;transform:none !important}
+  #motes{display:none}
+}
+</style>
+</head>
+<body class="gate">
+
+<canvas id="burstCanvas"></canvas>
+
+<div id="loader">
+  <div class="modern-crest-wrap">
+    <svg class="modern-crest-img" viewBox="0 0 160 160" aria-hidden="true">
+      <defs><radialGradient id="crestBg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a3630"/><stop offset=".6" stop-color="#1c1a16"/><stop offset="1" stop-color="#0c0c0b"/></radialGradient></defs>
+      <circle cx="80" cy="80" r="79" fill="url(#crestBg)"/>
+      <g fill="none" stroke="#D4AF37" stroke-width="1">
+        <circle cx="80" cy="80" r="66" opacity=".9"/><circle cx="80" cy="80" r="60" stroke-width=".5" opacity=".6"/>
+        <g id="crestTeeth"></g>
+      </g>
+    </svg>
+    <div class="crest-mono" aria-label="S and F monogram">S<span>&amp;</span>F</div>
+  </div>
+  <div class="lm" lang="ar">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616;</div>
+  <div class="ahlan" lang="ar">&#1571;&#1614;&#1607;&#1618;&#1604;&#1575;&#1619; &#1608;&#1614;&#1587;&#1614;&#1607;&#1618;&#1604;&#1575;&#1619;</div>
+  <p id="lnames">Shas Junaid &amp; Fathima Fidha</p>
+  <p class="l-sub">A Heartfelt Welcome to Our Wedding</p>
+  <p class="l-sub" id="lguest" hidden style="color:var(--gold-l);letter-spacing:.18em;text-transform:none;font-family:var(--serif);font-style:italic;font-size:clamp(15px,4vw,19px)"></p>
+  <div id="bar"><i></i></div>
+  <button id="openBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 9l7-7 7 7"/></svg>
+    <span>Open Invitation</span>
+  </button>
+  <p id="lhint">Opens with a Qur’an recitation</p>
+</div>
+
+<!-- Sūrah Ar-Rūm 30:21 then Sūrah Al-Furqān 25:74, recited by Mishary Rashid Alafasy.
+     Plays once when the invitation is opened; the play button replays it. -->
+<audio id="bgm" preload="auto">
+  <source src="recitation.mp3" type="audio/mpeg">
+</audio>
+
+<div id="bg"><canvas id="bgc"></canvas></div>
+<div id="veil"></div>
+<div id="scrim"></div>
+<div id="grain"></div>
+<div id="motes"></div>
+<div id="prog"></div>
+<div id="frame"></div>
+
+<main id="app"></main>
+<nav id="dots"></nav>
+<nav id="dock"></nav>
+<button id="snd" type="button" aria-label="Play the recitation">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8a.8.8 0 0 0 1.2.7l12-7.4a.8.8 0 0 0 0-1.4l-12-7.4a.8.8 0 0 0-1.2.7Z"/></svg>
+  <span class="eq-wrap" aria-hidden="true"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span>
+</button>
+<p id="reciteCap" aria-live="polite"><span class="s"></span><span class="r">Recited by Mishary Rashid Alafasy</span></p>
+
+<script>
+/* ==================================================================
+   ★ WEDDING DETAILS — every name, date and place on the page comes from here ★
+   ================================================================== */
+const C = {
+  groom:'Shas Junaid',
+  bride:'Fathima Fidha',
+  groomFather:'Mr. Saidalavi',
+  brideFather:'Mr. Gulam',
+  residence:'Cherada (H), Kalluparamba<br>Indianoor (P.O), Kottakkal',
+  bismTr:'“In the name of Allah, the Most Gracious, the Most Merciful”',
+  inviteLine:'With the blessings of Allah, we warmly invite you and your family to the wedding of our beloved children.',
+  ceremony:'Wedding Ceremony',
+  day:'Wednesday', date:'30 December 2026', time:'11:30 AM to 4:00 PM',
+  venue:{
+    name:'Koyas Auditorium',
+    short:'Valiyaparamba, Kooriyad, Chappanangadi',
+    addr:'Valiyaparamba<br>Kooriyad, Chappanangadi',
+    full:'Koyas Auditorium, Valiyaparamba, Kooriyad, Chappanangadi',
+    maps:'https://maps.app.goo.gl/sLUCutt6n3Czi7RXA'
+  },
+  chapters:['Bismillah','The Couple','The Wedding','Dua'],
+  /* Fixed to India time (IST = UTC+5:30), so guests abroad see the right countdown.
+     11:30 AM IST = 06:00 UTC · 4:00 PM IST = 10:30 UTC · end of the day = 18:30 UTC */
+  start: new Date(Date.UTC(2026, 11, 30,  6,  0, 0)),
+  dayEnd:new Date(Date.UTC(2026, 11, 30, 18, 30, 0))
+};
+
+/* ---- tuning ---- */
+const PX_PER_FRAME = 7;                  // scroll distance per film frame (each section gets 120 frames)
+const EASE         = 0.14;
+const VEIL_MIN     = 0.14;
+const VEIL_MAX     = 0.84;
+const HERO_VEIL    = 0.45;               // the film is bright daylight: darken it behind the hero text
+const HERO_DIM     = 0.22;
+const MOBILE       = matchMedia('(max-width:760px)').matches;
+const FRAME_STEP   = MOBILE ? 3 : 1;
+const BLUR_MAX     = MOBILE ? 4 : 8;     // px of background blur when text is fully up
+const DIM_MAX      = 0.34;               // brightness reduction at the same moment
+
+/* ---- svg ---- */
+const CORNER=`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M0 14V4a4 4 0 0 1 4-4h10"/><path d="M4 20V8a4 4 0 0 1 4-4h12" opacity=".5"/><circle cx="9.5" cy="9.5" r="1.6" fill="currentColor" stroke="none" opacity=".8"/></svg>`;
+const ORN=`<div class="orn"><span class="ln"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".95" stroke-linejoin="round"><path d="M12 2.4 15 6.6l5-.6-2.4 4.4 2.4 4.4-5-.6-3 4.2-3-4.2-5 .6L6.4 10.4 4 6l5 .6 3-4.2Z"/><circle cx="12" cy="10.6" r="2.5"/></svg><span class="ln"></span></div>`;
+const RINGS=`<svg class="rings" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="24" cy="26" r="14"/><circle cx="40" cy="26" r="14"/><path d="M40 12l-3-6h6l-3 6Z" stroke-linejoin="round"/></svg>`;
+const PIN=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
+const CAL=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>`;
+const UP=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>`;
+const SHARE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg>`;
+document.getElementById('frame').innerHTML=`<i>${CORNER}</i><i>${CORNER}</i><i>${CORNER}</i><i>${CORNER}</i>`;
+(function(){const g=document.getElementById('crestTeeth');if(!g)return;let d='';
+  for(let i=0;i<24;i++){const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);
+    d+=`<path d="M${(80+c*72).toFixed(1)} ${(80+s*72).toFixed(1)}L${(80+c*76).toFixed(1)} ${(80+s*76).toFixed(1)}" opacity=".8"/>`;
+    if(i%2===0)d+=`<circle cx="${(80+c*69).toFixed(1)}" cy="${(80+s*69).toFixed(1)}" r="1.3" fill="#F5D77F" stroke="none"/>`;}
+  g.innerHTML=d;})();
+
+/* drifting motes & dropping flowers/petals rain system */
+(function(){
+  const host=document.getElementById('motes');
+  const n = MOBILE ? 9 : 18;
+  let h='';
+  for(let i=0;i<n;i++){
+    const size=(3+Math.random()*7).toFixed(1);
+    const dur=(24+Math.random()*30).toFixed(1);
+    const delay=(-Math.random()*dur).toFixed(1);
+    const left=(Math.random()*100).toFixed(2);
+    h+=`<b style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s"></b>`;
+  }
+  host.innerHTML=h;
+})();
+
+/* Calendar: Apple devices get the .ics file (it opens the native Add to Calendar sheet),
+   everyone else gets Google Calendar. */
+const GCAL='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+
+  encodeURIComponent('Wedding of '+C.groom+' & '+C.bride)+
+  '&dates=20261230T060000Z/20261230T103000Z'+
+  '&details='+encodeURIComponent('Wedding of '+C.groom+' & '+C.bride+', '+C.time+'.\nDirections: '+C.venue.maps)+
+  '&location='+encodeURIComponent(C.venue.full);
+const APPLE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+const CAL_HREF=APPLE?'wedding.ics':GCAL;
+const CAL_ATTR=APPLE?'':' target="_blank" rel="noopener"';
+
+/* ==================================================================
+   MARKUP
+   ================================================================== */
+document.getElementById('app').innerHTML = `
+<section id="hero">
+  <div class="wrap">
+    <div class="h-bism" lang="ar">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;</div>
+    <p class="h-tr">${C.bismTr}</p>
+    <p class="h-pre eyebrow">Wedding Invitation</p>
+    <h1 class="namewrap">
+      <span class="nm">${C.groom}</span><span class="amp">&amp;</span><span class="nm">${C.bride}</span>
+    </h1>
+    <div class="h-meta">
+      <p class="l1">${C.day}, ${C.date}</p>
+      <p class="l-time">${C.time}</p>
+      <p class="l2">${C.venue.name}<br>${C.venue.short}</p>
+    </div>
+    <div class="h-cd"><div class="cd" id="cd"></div></div>
+    <div class="h-cta">
+      <a class="btn solid" href="${C.venue.maps}" target="_blank" rel="noopener">${PIN} Open in Maps</a>
+      <a class="btn" href="${CAL_HREF}"${CAL_ATTR}>${CAL} Add to calendar</a>
+    </div>
+  </div>
+  <div class="cue" id="cue"><span>Our Story</span><i></i></div>
+</section>
+
+<section class="ch">
+  <div class="pin"><div class="wrap fade">
+    <p class="eyebrow">Bismillah</p>${ORN}
+    <p class="invite-line"><span id="dearLine"></span>${C.inviteLine}</p>
+    <div class="verse-block" data-verse="0">
+      <p class="verse" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+      <p class="verse-tr">And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy. Indeed, in that are signs for a people who reflect.</p>
+      <p class="verse-ref">Surah Ar-Rūm · 30:21</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="ch">
+  <div class="pin"><div class="wrap fade">
+    <p class="eyebrow">Two Souls</p>${ORN}
+    <div class="glass-card couple">
+      <p class="nm">${C.groom}</p>
+      <p class="of">Son of <b>${C.groomFather}</b></p>
+      <span class="amp">&amp;</span>
+      <p class="nm">${C.bride}</p>
+      <p class="of">Daughter of <b>${C.brideFather}</b></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="ch" id="details">
+  <div class="pin"><div class="wrap fade">
+    <div class="glass">
+      ${RINGS}
+      <h2 class="h3">${C.ceremony}</h2>
+      <p class="day">${C.day}</p>
+      <p class="dt">${C.date}</p>
+      <p class="tm">${C.time}</p>
+      <div class="sep"></div>
+      <p class="vname">${C.venue.name}</p>
+      <p class="vaddr">${C.venue.addr}</p>
+      <div class="acts">
+        <a class="btn solid" href="${C.venue.maps}" target="_blank" rel="noopener">${PIN} Directions</a>
+        <a class="btn" href="${CAL_HREF}"${CAL_ATTR}>${CAL} Add to calendar</a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="ch">
+  <div class="pin"><div class="wrap fade">
+    <div class="verse-block" data-verse="1">
+      <p class="verse" lang="ar" style="margin-top:0">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p>
+      <p class="verse-tr">Our Lord, grant us from among our spouses and offspring comfort to our eyes, and make us an example for the righteous.</p>
+      <p class="verse-ref">Surah Al-Furqān · 25:74</p>
+    </div>
+    ${ORN}
+    <p class="keep">Your presence and duas will make our day complete</p>
+    <div class="fam2">
+      <div>
+        <p class="k">Groom’s Family</p>
+        <p class="v">${C.groomFather}</p>
+      </div>
+      <div>
+        <p class="k">Bride’s Family</p>
+        <p class="v">${C.brideFather}</p>
+      </div>
+    </div>
+    <p class="home"><span class="k">Residence</span>${C.residence}</p>
+  </div></div>
+</section>`;
+
+(function(){
+  const guest=((new URLSearchParams(location.search)).get('to')||'').replace(/[<>]/g,'').trim().slice(0,70);
+  if(guest){const g=document.getElementById('lguest');g.textContent='Especially for '+guest;g.hidden=false;
+    const dl=document.getElementById('dearLine');dl.textContent='Dear '+guest+',';dl.appendChild(document.createElement('br'));}
+})();
+document.getElementById('dock').innerHTML=`
+  <a class="key" href="${C.venue.maps}" target="_blank" rel="noopener">${PIN}<span class="lbl">Maps</span></a>
+  <a href="${CAL_HREF}"${CAL_ATTR}>${CAL}<span class="lbl">Calendar</span></a>
+  <a href="#" id="shareBtn">${SHARE}<span class="lbl">Share</span></a>
+  <a href="#hero">${UP}<span class="lbl">Top</span></a>`;
+
+/* Share the plain invitation link — never the ?to= guest name, so a forwarded
+   invite doesn't greet the next person by someone else's name. */
+document.getElementById('shareBtn').addEventListener('click',e=>{
+  e.preventDefault();
+  const url=location.origin+location.pathname;
+  const msg='You are invited to the wedding of '+C.groom+' & '+C.bride+' on '+C.day+', '+C.date+', '+C.time+' at '+C.venue.name+', '+C.venue.short+'.';
+  if(navigator.share){ navigator.share({title:document.title,text:msg,url}).catch(()=>{}); return; }
+  window.open('https://wa.me/?text='+encodeURIComponent(msg+'\n\n'+url),'_blank','noopener');
+});
+
+document.body.insertAdjacentHTML('beforeend',
+  `<footer>${C.groom} &amp; ${C.bride}<br>${C.day}, ${C.date} &middot; ${C.time}<br>${C.venue.name}, ${C.venue.short}</footer>`);
+
+/* ==================================================================
+   COUNTDOWN
+   ================================================================== */
+(function(){
+  const el=document.getElementById('cd');
+  const unit=(n,l)=>`<div class="u"><span class="n">${String(n).padStart(2,'0')}</span><span class="l">${l}</span></div>`;
+  function tick(){
+    const now=new Date(), diff=C.start-now;
+    if(diff<=0){
+      const sameDay = now < C.dayEnd;                 /* still 30 Dec in India */
+      el.className='cd done';
+      el.innerHTML=`<p class="msg">${sameDay?'Today is the day':'Alhamdulillah, married'}</p>`;
+      stopped=true;
+      if(id){ clearInterval(id); id=null; }
+      return;
+    }
+    const s=Math.floor(diff/1000);
+    el.className='cd';
+    el.innerHTML =
+      unit(Math.floor(s/86400),'Days') +
+      unit(Math.floor(s%86400/3600),'Hours') +
+      unit(Math.floor(s%3600/60),'Mins') +
+      unit(s%60,'Secs');
+  }
+  /* `id` must be declared BEFORE tick() runs. tick() calls clearInterval(id) when the
+     date has passed, and the first call happens before the declaration — with `const`
+     that hits the temporal dead zone and throws, which would abort the rest of this
+     script (engine + audio + init) on the wedding day itself. */
+  let id=null, stopped=false;
+  tick();
+  if(!stopped) id=setInterval(tick,1000);
+})();
+
+/* ==================================================================
+   SEQUENCE ENGINE
+   ================================================================== */
+/* One continuous film (film/frame-001.jpg … frame-480.jpg): the couple walking through the
+   floral arches to the nikah stage. It is cut into four equal parts, one per section, so it
+   plays on without a break as the guest scrolls. */
+const FILM={ dir:'film', prefix:'frame-', count:480, parts:4 };
+FILM.perPart=FILM.count/FILM.parts;
+const pad=n=>String(n).padStart(3,'0');
+const url=n=>FILM.dir+'/'+FILM.prefix+pad(n)+'.jpg';
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const smooth=t=>t*t*(3-2*t);
+
+const canvas=document.getElementById('bgc');
+const ctx=canvas.getContext('2d',{alpha:false});
+const veil=document.getElementById('veil');
+const prog=document.getElementById('prog');
+
+function sizeCanvas(){
+  const dpr=Math.min(window.devicePixelRatio||1, MOBILE?1.25:1.75);
+  canvas.width=Math.round(window.innerWidth*dpr);
+  canvas.height=Math.round(window.innerHeight*dpr);
+}
+
+class Chapter{
+  constructor(el,label,part){
+    this.el=el; this.label=label;
+    this.start=part*FILM.perPart+1;        /* first film frame of this section (1-based) */
+    this.fade=el.querySelector('.fade');
+    this.total=0; this.n=0; this.frames=[]; this.state='idle';
+    this.cur=0; this.tgt=0; this.top=0; this.h=0;
+    this._lastValidFrame=null;
+  }
+  setCount(t){ this.total=t; this.n=t?Math.ceil(t/FRAME_STEP):0; }
+  measure(){
+    this.h=window.innerHeight + this.n*PX_PER_FRAME*FRAME_STEP;
+    this.el.style.height=this.h+'px';
+    this.top=this.el.getBoundingClientRect().top+window.scrollY;
+  }
+  load(onP, fastTarget = 8){
+    if(this.state==='ready') return Promise.resolve();
+    this.state='loading';
+    let done=0, made=0; const total=this.n;
+    const targetFast = Math.min(fastTarget, total);
+
+    return new Promise(res=>{
+      if(!total){ this.state='ready'; return res(); }
+      let resolved = false;
+
+      const finishFast = () => {
+        if(!resolved){
+          resolved = true;
+          this.state = 'ready';
+          res();
+        }
+      };
+
+      const step=()=>{
+        const stop=Math.min(total, made+18);
+        for(;made<stop;made++){
+          const img=new Image(); img.decoding='async';
+          img.onload=img.onerror=()=>{
+            done++;
+            if(onP) onP(Math.min(1, done/targetFast));
+            if(done>=targetFast) finishFast();
+          };
+          img.src=url(this.start+made*FRAME_STEP);
+          this.frames[made]=img;
+        }
+        if(made<total) requestAnimationFrame(step);
+      };
+      step();
+
+      // Fail-safe fallback timeout: never let loading freeze on slow mobile networks
+      setTimeout(finishFast, 1200);
+    });
+  }
+  unload(){
+    if(this.state==='idle') return;
+    for(const im of this.frames){ if(im){ im.onload=im.onerror=null; im.src=''; } }
+    this.frames=[]; this.state='idle'; this._lastValidFrame=null;
+  }
+  progress(s){ return this.h<=0?0:clamp((s-this.top)/this.h,0,1); }
+  frameAt(){ return clamp(Math.round(this.cur),0,Math.max(0,this.n-1)); }
+  getFrameAt(idx){
+    idx=clamp(idx,0,Math.max(0,this.n-1));
+    let img=this.frames[idx];
+    if(img && img.complete && img.naturalWidth){
+      this._lastValidFrame=img;
+      return img;
+    }
+    for(let offset=1; offset<=5; offset++){
+      let prev=this.frames[idx-offset];
+      if(prev && prev.complete && prev.naturalWidth) return prev;
+      let next=this.frames[idx+offset];
+      if(next && next.complete && next.naturalWidth) return next;
+    }
+    return this._lastValidFrame||null;
+  }
+  ready(){ return this.state==='ready'&&this.n>0; }
+}
+
+const chapters=[...document.querySelectorAll('.ch')].map((el,i)=>new Chapter(el,C.chapters[i]||'',i));
+const loaderEl=document.getElementById('loader');
+const barFill=document.querySelector('#bar i');
+const cue=document.getElementById('cue');
+const dock=document.getElementById('dock');
+const dots=document.getElementById('dots');
+
+dots.innerHTML=chapters.map((c,i)=>
+  `<button type="button" data-i="${i}" aria-label="${c.label}"><span class="t">${c.label}</span><span class="d"></span></button>`).join('');
+dots.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const c=chapters[+b.dataset.i];
+  /* land on the middle of the chapter's plateau, where its text is fully up */
+  window.scrollTo({ top:c.top-window.innerHeight*0.5+c.h*0.5, behavior:'smooth' });
+});
+const dotBtns=[...dots.querySelectorAll('button')];
+
+function drawCover(img,alpha){
+  if(!img||!img.complete||!img.naturalWidth) return false;
+  const cw=canvas.width,ch=canvas.height;
+  const iw=img.naturalWidth,ih=img.naturalHeight;
+  const s=Math.max(cw/iw,ch/ih),w=iw*s,h=ih*s;
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
+  ctx.globalAlpha=1;
+  return true;
+}
+
+let lastDot=-1, lastFilter='', lastVeil=-1, lastProg=-1;
+let docH=0;                        /* cached: reading scrollHeight in rAF forces a reflow */
+
+function render(){
+  const vh=window.innerHeight;
+  const y=window.scrollY;
+  const s=y+vh/2;
+  const BLEND=vh*0.42;
+
+  let maxContent=0;
+  for(const c of chapters){
+    const p=c.progress(s);
+    c.tgt=p*Math.max(0,c.n-1);
+    const d=c.tgt-c.cur;
+    c.cur=Math.abs(d)<0.01?c.tgt:c.cur+d*EASE;
+    if(c.fade){
+      const o=smooth(clamp(p/0.14,0,1))*smooth(clamp((1-p)/0.14,0,1));
+      if(c._o===undefined || Math.abs(o-c._o)>0.004){      /* skip no-op style writes */
+        c.fade.style.opacity=o.toFixed(3);
+        c.fade.style.transform='translate3d(0,'+((1-o)*18).toFixed(1)+'px,0)';
+        c._o=o;
+      }
+      if(o>maxContent) maxContent=o;
+    }
+  }
+
+  /* background recedes — veil, blur and dim all ride the same curve. The hero text sits
+     straight on the film, which is bright daylight, so while the hero is up the film is
+     veiled and dimmed too (but not blurred, so the opening scene stays crisp). */
+  const heroO=1-smooth(clamp(y/(vh*0.75),0,1));
+  const veilAmt=Math.max(maxContent, heroO*HERO_VEIL);
+  const v=+(VEIL_MIN+(VEIL_MAX-VEIL_MIN)*veilAmt).toFixed(3);
+  if(Math.abs(v-lastVeil)>0.004){ veil.style.opacity=v; lastVeil=v; }
+
+  const b=Math.round(maxContent*BLUR_MAX*2)/2;              /* quantised to .5px steps */
+  const dim=Math.max(maxContent*DIM_MAX, heroO*HERO_DIM);
+  const f=(b<=0.01&&dim<0.005) ? 'none'
+    : `blur(${b}px) brightness(${(1-dim).toFixed(2)}) saturate(${(1-maxContent*0.18).toFixed(2)})`;
+  if(f!==lastFilter){ canvas.style.filter=f; lastFilter=f; }
+
+  const pc = docH>0 ? clamp(y/docH,0,1)*100 : 0;
+  if(Math.abs(pc-lastProg)>0.08){ prog.style.width=pc.toFixed(2)+'%'; lastProg=pc; }
+
+  /* which chapter owns the midline */
+  let i=0;
+  for(let k=0;k<chapters.length;k++){ if(s>=chapters[k].top) i=k; }
+  const cur=chapters[i];
+
+  if(i!==lastDot){
+    dotBtns.forEach((btn,k)=>btn.setAttribute('aria-current',k===i?'true':'false'));
+    lastDot=i;
+  }
+
+  let partner=null, mix=0;
+  const nxt=chapters[i+1];
+  if(nxt && s > nxt.top-BLEND){
+    partner=nxt;
+    mix=smooth(clamp((s-(nxt.top-BLEND))/(2*BLEND),0,1));
+  }else if(i>0 && s < cur.top+BLEND){
+    partner=chapters[i-1];
+    mix=1-smooth(clamp((s-(cur.top-BLEND))/(2*BLEND),0,1));
+  }
+
+  if(cur.ready()){
+    const img = cur.getFrameAt(cur.frameAt());
+    if(img) drawCover(img,1);
+    if(partner&&partner.ready()&&mix>0.002){
+      const pImg = partner.getFrameAt(partner.frameAt());
+      if(pImg) drawCover(pImg,clamp(mix,0,1));
+    }
+  }
+  requestAnimationFrame(render);
+}
+
+function layoutAll(){
+  sizeCanvas();
+  chapters.forEach(c=>c.measure());
+  docH=document.documentElement.scrollHeight-window.innerHeight;
+  lastProg=-1; lastFilter=''; lastVeil=-1;
+  chapters.forEach(c=>{ c._o=undefined; });
+}
+
+function manageMemory(){
+  const vh=window.innerHeight,y=window.scrollY;
+  for(const c of chapters){
+    const above=(c.top+c.h)-y, below=c.top-(y+vh);
+    const dist=above<0?-above/vh:below>0?below/vh:0;
+    if(dist<2.8&&c.state==='idle') c.load();
+    else if(dist>5.0&&c.state==='ready') c.unload();
+  }
+}
+
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY,vh=window.innerHeight;
+  if(cue) cue.classList.toggle('hide',y>60);
+  const past=y>vh*0.55;
+  dock.classList.toggle('show',past);
+  dots.classList.toggle('show',past);
+},{passive:true});
+
+let rt,lastW=innerWidth,lastH=innerHeight;
+window.addEventListener('resize',()=>{
+  const dw=Math.abs(innerWidth-lastW),dh=Math.abs(innerHeight-lastH);
+  if(dw===0&&dh<130) return;
+  lastW=innerWidth; lastH=innerHeight;
+  clearTimeout(rt); rt=setTimeout(layoutAll,140);
+},{passive:true});
+
+/* ==================================================================
+   QUR'AN RECITATION
+   Autoplay with sound is blocked everywhere until a real tap, so the recitation
+   starts from the "Open Invitation" tap. It plays once (it is recitation, not a
+   background loop); the round button pauses it, resumes it, or plays it again.
+   While a verse is recited, a caption names it and that verse glows on the page.
+   ================================================================== */
+const VOLUME=0.9;
+const VERSES=[                     /* start times (s) inside recitation.mp3 */
+  { from:0,    name:'Sūrah Ar-Rūm, 30:21' },
+  { from:29.4, name:'Sūrah Al-Furqān, 25:74' }
+];
+const bgm=document.getElementById('bgm');
+const sndBtn=document.getElementById('snd');
+const openBtn=document.getElementById('openBtn');
+const cap=document.getElementById('reciteCap');
+const capName=cap.querySelector('.s');
+const verseEls=[...document.querySelectorAll('.verse-block[data-verse]')];
+let audioOK=true, fadeRAF=null, resumeOnShow=false, curVerse=-1;
+
+/* Listen on the element, NOT with capture: a <source> that 404s fires its own error
+   event, and the browser then tries the next source. Only the element's own error
+   means every candidate failed. */
+bgm.addEventListener('error',()=>{ audioOK=false; sndBtn.remove(); cap.remove(); });
+
+/* volume is read-only on iOS — the fade is skipped there and play/pause still work */
+function fadeTo(target,ms,done){
+  cancelAnimationFrame(fadeRAF);
+  const from=bgm.volume, t0=performance.now();
+  const step=now=>{
+    const k=Math.min(1,(now-t0)/ms);
+    bgm.volume=clamp(from+(target-from)*smooth(k),0,1);
+    if(k<1) fadeRAF=requestAnimationFrame(step);
+    else if(done) done();
+  };
+  fadeRAF=requestAnimationFrame(step);
+}
+
+function verseAt(t){ let i=0; VERSES.forEach((v,k)=>{ if(t>=v.from) i=k; }); return i; }
+function setVerse(i){
+  if(i===curVerse) return;
+  curVerse=i;
+  verseEls.forEach(el=>el.classList.toggle('reciting', +el.dataset.verse===i));
+  if(i>=0) capName.textContent=VERSES[i].name;
+  cap.classList.toggle('show', i>=0);
+}
+function setPlaying(on){
+  sndBtn.classList.toggle('playing',on);
+  sndBtn.setAttribute('aria-label', on?'Pause the recitation':'Play the recitation');
+  if(!on) setVerse(-1);
+}
+bgm.addEventListener('playing',()=>{ setPlaying(true); setVerse(verseAt(bgm.currentTime)); });
+bgm.addEventListener('pause',()=>setPlaying(false));
+bgm.addEventListener('ended',()=>setPlaying(false));
+bgm.addEventListener('timeupdate',()=>{ if(!bgm.paused) setVerse(verseAt(bgm.currentTime)); });
+
+function startAudio(){
+  if(!audioOK) return;
+  bgm.volume=0;
+  const p=bgm.play();                /* after 'ended', play() starts again from the top */
+  if(p&&p.catch) p.catch(()=>setPlaying(false));
+  fadeTo(VOLUME,1200);
+}
+function stopAudio(){ fadeTo(0,450,()=>bgm.pause()); }
+
+sndBtn.addEventListener('click',()=>{ if(bgm.paused) startAudio(); else stopAudio(); });
+
+/* pause while the tab is hidden so it never plays into an empty room */
+document.addEventListener('visibilitychange',()=>{
+  if(!audioOK) return;
+  if(document.hidden){ if(!bgm.paused){ resumeOnShow=true; bgm.pause(); } }
+  else if(resumeOnShow){ resumeOnShow=false; bgm.play().catch(()=>{}); }
+});
+
+/* entrance petals are drawn, not images: ivory, blush and gold, each a soft gradient */
+const PETAL_TONES=[['#FFFDF6','#EBD3BF'],['#F7DED2','#C28C7A'],['#FFF3C4','#C9A24A']];
+function petalPath(c,size){
+  c.beginPath();
+  c.moveTo(0,-size*.55);
+  c.bezierCurveTo(size*.5,-size*.35,size*.42,size*.4,0,size*.55);
+  c.bezierCurveTo(-size*.42,size*.4,-size*.5,-size*.35,0,-size*.55);
+}
+
+function createModernEntrance(originX, originY) {
+  const canvas = document.getElementById('burstCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(window.innerWidth * dpr);
+  canvas.height = Math.round(window.innerHeight * dpr);
+
+  const cx = originX * dpr;
+  const cy = originY * dpr;
+
+  let waveRadius = 10 * dpr;
+  let waveMaxRadius = Math.max(canvas.width, canvas.height) * 0.85;
+  let waveAlpha = 0.9;
+
+  const petals = [];
+  const petalCount = MOBILE ? 24 : 45;
+
+  for (let i = 0; i < petalCount; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const dist = (15 + Math.random() * 40) * dpr;
+    const speed = (2 + Math.random() * (MOBILE ? 6 : 10)) * dpr;
+    petals.push({
+      x: cx + Math.cos(angle) * dist,
+      y: cy + Math.sin(angle) * dist,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - (1.2 * dpr),
+      size: (12 + Math.random() * 22) * dpr,
+      alpha: 0.9,
+      rotation: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.05,
+      swayFreq: 0.02 + Math.random() * 0.03,
+      swayAmp: (1 + Math.random() * 2) * dpr,
+      tick: Math.random() * 100,
+      spark: Math.random() < 0.28,           /* some particles are tiny gold glints */
+      tone: PETAL_TONES[Math.floor(Math.random() * PETAL_TONES.length)]
+    });
+  }
+  /* gradients live in each petal's own coordinates, so one per petal is reused every frame */
+  for (const p of petals) {
+    if (p.spark) { p.size *= 0.16; continue; }
+    p.grad = ctx.createLinearGradient(0, -p.size * .55, 0, p.size * .55);
+    p.grad.addColorStop(0, p.tone[0]);
+    p.grad.addColorStop(1, p.tone[1]);
+  }
+
+  function animateModern() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let active = false;
+
+    // 1. Draw modern sleek expanding gold ring
+    if (waveAlpha > 0.01) {
+      active = true;
+      waveRadius += (waveMaxRadius - waveRadius) * 0.08;
+      waveAlpha *= 0.94;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, waveRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(245, 215, 127, ${waveAlpha})`;
+      ctx.lineWidth = Math.max(1, 3 * (1 - waveRadius / waveMaxRadius)) * dpr;
+      ctx.stroke();
+
+      if (waveRadius > 40 * dpr) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, waveRadius * 0.7, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(230, 198, 184, ${waveAlpha * 0.5})`;
+        ctx.lineWidth = 1 * dpr;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 2. Draw floating organic petals
+    for (let i = 0; i < petals.length; i++) {
+      const p = petals[i];
+      if (p.alpha <= 0.01) continue;
+      active = true;
+
+      p.tick += 1;
+      p.x += p.vx + Math.sin(p.tick * p.swayFreq) * p.swayAmp;
+      p.y += p.vy;
+      p.vy += 0.03 * dpr;
+      p.vx *= 0.96;
+      p.alpha *= 0.975;
+      p.rotation += p.spin;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+
+      if (p.spark) {
+        ctx.fillStyle = '#F5D77F';
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(1, p.size), 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = p.grad;
+        petalPath(ctx, p.size);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    if (active) {
+      requestAnimationFrame(animateModern);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  requestAnimationFrame(animateModern);
+}
+
+function reveal(e){
+  let cx = window.innerWidth / 2;
+  let cy = window.innerHeight / 2;
+  if (e && e.clientX) {
+    cx = e.clientX;
+    cy = e.clientY;
+  } else if (openBtn) {
+    const rect = openBtn.getBoundingClientRect();
+    cx = rect.left + rect.width / 2;
+    cy = rect.top + rect.height / 2;
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) createModernEntrance(cx, cy);
+  startAudio();
+
+  if (navigator.vibrate) try { navigator.vibrate([25, 40, 25]); } catch (err) {}
+
+  document.body.classList.remove('gate');
+  loaderEl.classList.add('done');
+  setTimeout(()=>loaderEl.remove(),1400);
+  if(audioOK) sndBtn.classList.add('show');
+}
+
+(async function init(){
+  sizeCanvas();
+  for(const c of chapters) c.setCount(FILM.perPart);
+  layoutAll();
+
+  // Fast-first initial load: only wait for first 8 frames to display cover instantly
+  await chapters[0].load(p=>{ barFill.style.width=(p*100)+'%'; }, 8);
+  barFill.style.width='100%';
+  layoutAll();
+
+  if(chapters[0].frames[0]) drawCover(chapters[0].frames[0],1);
+
+  // Instantly mark loader ready for user interaction
+  loaderEl.classList.add('ready');
+  openBtn.addEventListener('click',reveal,{once:true});
+
+  // Background stream remaining chapter frames
+  if(chapters[1]) chapters[1].load(null, 8);
+
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
+  window.addEventListener('load',layoutAll,{once:true});
+
+  manageMemory();
+  setInterval(manageMemory,400);
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

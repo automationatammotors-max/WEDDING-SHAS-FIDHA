@@ -503,7 +503,7 @@ footer{position:relative;z-index:5;background:rgba(62,61,49,.95);backdrop-filter
   <p id="lhint">Opens with a Qur’an recitation</p>
 </div>
 
-<!-- Sūrah Ar-Rūm 30:21 then Sūrah Al-Furqān 25:74, recited by Mishary Rashid Alafasy.
+<!-- Sūrah An-Nisāʾ 4:1, Ar-Rūm 30:21, Yā-Sīn 36:36 and Al-Furqān 25:74 (about 1 min 48 s), recited by Mishary Rashid Alafasy.
      Plays once when the invitation is opened; the play button replays it. -->
 <audio id="bgm" preload="auto">
   <source src="recitation.mp3" type="audio/mpeg">
@@ -637,7 +637,7 @@ document.getElementById('app').innerHTML = `
   <div class="pin"><div class="wrap fade">
     <p class="eyebrow">Bismillah</p>${ORN}
     <p class="invite-line"><span id="dearLine"></span>${C.inviteLine}</p>
-    <div class="verse-block" data-verse="0">
+    <div class="verse-block" data-verse="30:21">
       <p class="verse" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
       <p class="verse-tr">And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy. Indeed, in that are signs for a people who reflect.</p>
       <p class="verse-ref">Surah Ar-Rūm · 30:21</p>
@@ -679,7 +679,7 @@ document.getElementById('app').innerHTML = `
 
 <section class="ch">
   <div class="pin"><div class="wrap fade">
-    <div class="verse-block" data-verse="1">
+    <div class="verse-block" data-verse="25:74">
       <p class="verse" lang="ar" style="margin-top:0">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p>
       <p class="verse-tr">Our Lord, grant us from among our spouses and offspring comfort to our eyes, and make us an example for the righteous.</p>
       <p class="verse-ref">Surah Al-Furqān · 25:74</p>
@@ -1003,9 +1003,14 @@ window.addEventListener('resize',()=>{
    While a verse is recited, a caption names it and that verse glows on the page.
    ================================================================== */
 const VOLUME=0.9;
-const VERSES=[                     /* start times (s) inside recitation.mp3 */
-  { from:0,    name:'Sūrah Ar-Rūm, 30:21' },
-  { from:29.4, name:'Sūrah Al-Furqān, 25:74' }
+/* The verses of a nikah, in order: the opening verse of the nikah khutbah, the marriage
+   verse, the verse of pairs, and the dua for spouses. `from` = start time (s) inside
+   recitation.mp3; `ref` matches data-verse on the verses shown on the page. */
+const VERSES=[
+  { from:0,    ref:'4:1',   name:'Sūrah An-Nisāʾ, 4:1' },
+  { from:42.2, ref:'30:21', name:'Sūrah Ar-Rūm, 30:21' },
+  { from:72.1, ref:'36:36', name:'Sūrah Yā-Sīn, 36:36' },
+  { from:90.0, ref:'25:74', name:'Sūrah Al-Furqān, 25:74' }
 ];
 const bgm=document.getElementById('bgm');
 const sndBtn=document.getElementById('snd');
@@ -1037,7 +1042,7 @@ function verseAt(t){ let i=0; VERSES.forEach((v,k)=>{ if(t>=v.from) i=k; }); ret
 function setVerse(i){
   if(i===curVerse) return;
   curVerse=i;
-  verseEls.forEach(el=>el.classList.toggle('reciting', +el.dataset.verse===i));
+  verseEls.forEach(el=>el.classList.toggle('reciting', i>=0 && el.dataset.verse===VERSES[i].ref));
   if(i>=0) capName.textContent=VERSES[i].name;
   cap.classList.toggle('show', i>=0);
 }
